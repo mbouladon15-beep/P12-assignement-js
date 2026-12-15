@@ -28,13 +28,26 @@ function affiche(smartphones){
 smartphones.forEach(smartphone => {
   // je construis le template en injectant la donnée
   let template = `<div class="card">
+  // afficher en ajoutnfavoris à tous les titres
         <img src="${smartphone.thumbnail}" alt="${smartphone.title}">
         <h2>${smartphone.title}</h2>
         <h3>${smartphone.description}</h3>
     </div>`
 
-
     // j'affiche mon template dans mon HTML
     section.innerHTML += template
 });
-}
+
+    // je rend mon bouton favoris cliquable
+    // je veux que tous mes boutons favoris soient affichés sur toutes mes cartes
+    let cartes = document.querySelectorAll(".product-card")
+    // pour chaque carte de ma variable
+    cartes.forEach(carte =>{
+      // je veux un bouton favoris 
+      let bouton = carte.querySelector(".favorite-button")
+      // j'écoute le clic du bouton
+      bouton.addEventListener("click",()=>{
+       //je vais utiliser Toggle pour cliquer et décliquetr le bouton
+       cartes.classList.toggle("is-favorite")
+      })
+    })
