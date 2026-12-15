@@ -33,7 +33,8 @@ smartphones.forEach(smartphone => {
         <h3>${smartphone.description}</h3>
     </div>`
 
-    // j'affiche mo template dans mon HTML
+
+    // j'affiche mon template dans mon HTML
     section.innerHTML += template
 });
 }
