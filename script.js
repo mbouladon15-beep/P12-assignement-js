@@ -67,3 +67,16 @@ function affiche(smartphones) {
   });
 }
 
+// je trie les produits 
+let trierLesProduits = document.querySelectorAll("sort-produits");
+// trier les téléphones par ordre alphabétique dans ma page web
+let trierParOrdreAlphabétique = document.sort(a=>z)
+// intéractivité du bouton rechercher
+let bouton = liste.querySelector(".rechercher");
+
+
+
+
+
+
+
