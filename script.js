@@ -25,7 +25,8 @@ function affiche(smartphones) {
   smartphones.forEach((smartphone) => {
 
     // je construis le template en injectant la donnée
-    let template = `<div class="product-card">
+    let template = `<article class="product-card">
+  <div class="product-image">
         <img src="${smartphone.thumbnail}" alt="${smartphone.title}">
          <div class="favorite-button-wrapper hidden">
             <button class="favorite-button" type="button" aria-label="Ajouter ${smartphone.title} aux favoris">
@@ -34,8 +35,18 @@ function affiche(smartphones) {
             </button>
           </div>
         <h3>${smartphone.title}</h3>
-        <p>${smartphone.description}</P>
-    </div>`;
+        <p>${smartphone.description}</p>
+        <div class="product-info">
+        <p class="product-brand"> ${smartphone.brand}</p>
+        <div class="product-meta flex align-center space-between">
+          <span class="product-rating"><i class="fa-solid fa-star" aria-hidden="true"></i> ${smartphone.rating}</span>
+          <span class="product-stock">en stock ${smartphone.stock}</span>
+        </div>
+        <p class="product-price">${smartphone.price} €</p>
+      </div>
+    </article>
+
+    </div>`
 
     // j'affiche mon template dans mon HTML
     section.innerHTML += template;
@@ -51,7 +62,8 @@ function affiche(smartphones) {
     // j'écoute le clic du bouton
     bouton.addEventListener("click", () => {
       //je vais utiliser Toggle pour cliquer et décliquetr le bouton
-      carte.classList.toggle("is-favorite"); 
+      carte.classList.toggle("is-favorite");
     });
   });
 }
+
